@@ -61,3 +61,11 @@ if st.button("Generate Portfolio"):
         f.write(model_response.content.split('---css---')[1])
     with open("scripts.js", "w") as f:
         f.write(model_response.content.split('---js---')[1])
+    
+    with zipfile.ZipFile("portfolio.zip", "w") as zipf:
+        zipf.write("html.html")
+        zipf.write("style.css")
+        zipf.write("scripts.js")    
+
+    if st.download_button("Download Portfolio", data=open("portfolio.zip", "rb"), file_name="portfolio.zip"):
+        st.success("Portfolio downloaded successfully!")
