@@ -2,6 +2,7 @@ import streamlit as st
 import langchain 
 from langchain_google_genai import ChatGoogleGenerativeAI
 import os 
+import zipfile
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -54,5 +55,9 @@ if st.button("Generate Portfolio"):
     
     model_response = model.invoke(prompt)
 
-    with open("text.txt", "w") as f:
-        f.write(model_response.content)
+    with open("html.html", "w") as f:
+        f.write(model_response.content.split('---html---')[1])
+    with open("style.css", "w") as f:
+        f.write(model_response.content.split('---css---')[1])
+    with open("scripts.js", "w") as f:
+        f.write(model_response.content.split('---js---')[1])
